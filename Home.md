@@ -1,7 +1,7 @@
 # Broken Access Control
 ### Šta je pokvarena kontrola pristupa?
 ***
-Kontrola pristupa treba da obezbjedi da korisnici mogu da djeluju samo u okviru predviđenih aktivnosti, za koje su im prethodno dodijeljene dozvole. U slučaju da dođe do greške neovlašteni korisnik može da dođe u posjed osjetljivih informacija ili da vrši modifikovanje, birsanje ili dodavanje podataka. Pokvarena kontrola pristupa omogućava korisnicima sa nižim nivoom privilegija, ili bez ikakvih privilegija, da djeluju kao korisnici sa višim nivoima privilegija.
+Kontrola pristupa treba da obezbijedi da korisnici mogu da djeluju samo u okviru predviđenih aktivnosti, za koje su im prethodno dodijeljene dozvole. U slučaju da dođe do greške neovlašteni korisnik može da dođe u posjed osjetljivih informacija ili da vrši modifikovanje, brisanje ili dodavanje podataka. Pokvarena kontrola pristupa omogućava korisnicima sa nižim nivoom privilegija, ili bez ikakvih privilegija, da djeluju kao korisnici sa višim nivoima privilegija.
 ### Opis problema
 
 ***
@@ -38,7 +38,7 @@ Dva propusta su dovela do konkretnih nedozvoljenih djelovanja korisnika, koja su
 
 ***
 
- Posljedice grešaka u implementaciji po DocumentSystem jesu da korisnik, koji ima ulogu klijenta, i treba da može samo da pregleda direktorijume može i da kreira nove direktorijume, što je privilegija administratora sistema. Dolazi do direktne izmjene baze podataka i nema načina da se sazna ko je kreirao direktorijum, pošto ta informacija nije sačuvana. Na Slici 6. se može vidjeti kako izgleda ispis svih direktorijuma u bazi podataka i da nema načina da se utvrdi da li je direktorijum nastao nedozvoljenim radnjama klijenta ili na pravilan način od strane administratora dokumenata.
+ Posljedice grešaka u implementaciji po DocumentSystem jesu da korisnik, koji ima ulogu klijenta, i treba da može samo da pregleda direktorijume može i da kreira nove direktorijume, što je privilegija administratora dokumenata. Dolazi do direktne izmjene baze podataka i nema načina da se sazna ko je kreirao direktorijum, pošto ta informacija nije sačuvana. Na Slici 6. se može vidjeti kako izgleda ispis svih direktorijuma u bazi podataka i da nema načina da se utvrdi da li je direktorijum nastao nedozvoljenim radnjama klijenta ili na pravilan način od strane administratora dokumenata.
 
 <img width="352" alt="Screenshot 2023-11-16 010150" src="https://github.com/Ruzica74/sigurnost/assets/84454813/44455ae7-7f59-4f73-9d00-8e9752bdca5e">
 
