@@ -2,9 +2,13 @@
 ### Šta je pokvarena kontrola pristupa?
 ***
 Kontrola pristupa treba da obezbijedi da korisnici mogu da djeluju samo u okviru predviđenih aktivnosti, za koje su im prethodno dodijeljene dozvole. U slučaju da dođe do greške neovlašteni korisnik može da dođe u posjed osjetljivih informacija ili da vrši modifikovanje, brisanje ili dodavanje podataka. Pokvarena kontrola pristupa omogućava korisnicima sa nižim nivoom privilegija, ili bez ikakvih privilegija, da djeluju kao korisnici sa višim nivoima privilegija.
-### Opis problema
 
 ***
+
+## 1. problem 
+
+### Opis problema
+
 U aplikaciji DocumentSystem postoje tri vrste korisnika klijent, administrator sistema i administrator dokumenata. Vrste korisnika predstavljaju njihove uloge (tj. role) unutar sistema (Slika 1). Na osnovu uloga korisnicima se dodijeljuju dozvole za aktivnosti, koje mogu da se vrše unutar aplikacije. Privilegije klijenta u okviru aktivnosti na temu direktorijuma, što je trenutno od važnosti, jesu samo pregled, dok administrator dokumentata ima pravo da pregleda, briše, mijenja sadržaj i dodaje nove direktorijume. Na slikama ispod ovog pasusa ilustrovane su privilegije klijenata (Slika 2) i administratora dokumenata (Slika 3).
 
 <img width="102" alt="Screenshot 2023-11-16 005358" src="https://github.com/Ruzica74/sigurnost/assets/84454813/f8e85299-ed0b-4754-b260-3bd493e5497a">
@@ -43,8 +47,6 @@ Prilikom startovanja aplikacije definišu se pravila funkcionisanja aplikacije, 
 
 ### Posljedice problema
 
-***
-
 Posljedice grešaka u implementaciji po DocumentSystem jesu da korisnik, koji ima ulogu klijenta, i treba da može samo da pregleda direktorijume može i da kreira nove direktorijume, što je privilegija administratora dokumenata. Dolazi do direktne izmjene baze podataka i nema načina da se sazna ko je kreirao direktorijum, pošto ta informacija nije sačuvana. Na Slici 8. se može vidjeti kako izgleda ispis svih direktorijuma u bazi podataka i da nema načina da se utvrdi da li je direktorijum nastao nedozvoljenim radnjama klijenta ili na pravilan način od strane administratora dokumenata.
 
 <img width="352" alt="Screenshot 2023-11-16 010150" src="https://github.com/Ruzica74/sigurnost/assets/84454813/44455ae7-7f59-4f73-9d00-8e9752bdca5e">
@@ -53,6 +55,29 @@ Posljedice grešaka u implementaciji po DocumentSystem jesu da korisnik, koji im
 
 ### Rješenje problema
 
-***
+Da bi se spriječilo ovakvo ponašanje aplikacije na back-end strani rolama moraju se dodijeliti permisije na ispravan način. Dozvole za vršenje određenih GET, POST, PUT i DELETE zahtjeva ne smije imati niko drugi osim role, koja bi trebala da ih izvršava. 
+Naravno, poželjno je da i na front-end strani konfiguracija bude ispravna, da bi se što manje olakšao zadatak malicioznim korisnicima. U ovom slučaju to je dozvola pristupa stranicama samo rolama za koje je namijenjena određena stranica.
 
-Da bi se spriječilo ovakvo ponašanje aplikacije na back-end strani rolama moraju se dodijeliti permisije na ispravan način. Dozvole za vršenje određenih GET, POST, PUT i DELETE zahtjeva ne smije imati niko drugi osim role, koja bi trebala da ih izvršava. Popravak ovakve greške zahtjeva sitnu promjenu. Naravno, poželjno je da i na front-end strani konfiguracija bude ispravna, da bi se što manje olakšao zadatak malicioznim korisnicima. U ovom slučaju to je dozvola pristupa stranicama samo rolama za koje je namijenjena određena stranica.
+## 2. problem
+
+### Opis problema
+
+U aplikaciji Document System je za praćenje sesije korisnika korišten JWT token. JWT token je često korištena metoda u autentifikaciji i autorizaciji između web aplikacija i API-ja. JSON Web Token se sastoji od tri dijela: zaglavlja, tijela i potpisa. Zaglavlje se obično sastoji od dva dijela, gdje je rečeno koji algoritam je korišten za potpis i koja vrsta tokena je u pitanju. U tijelu se nalaze tvrdnje, obično o korisniku. Neke bitne informacije kao što su korisničko ime, koju ulogu u sistemu ima u datom sistemu i šta god je još potrebno za aplikaciju. U ovom konkretnom slučaju se nalaze informacije o ID-ju korisnika, korisničko ime korisnika, rola korisnika i vrijeme isticanja tokena. Nakon toga se nalazi potpis, koji se pravi tako što se enkodovana prethodna dva segmenta (zaglavlje i tijelo) potpisuju sa ključem od strane algoritma navedenog u zaglavlju. Obično se za potpisivanje koriste dva algoritma HMAC SHA256 ili RSA. HMAC (Hash-Based Message Authentication Codes) algoritmi predstavljaju grupu simetričnih algoritama, koje koriste kriptografske hash funkcije kao što je SHA256 ili SHA512. Jačina algoritma zavisi od jačine hash algoritma koji se koristi, a u slučaju ove aplikacije to je SHA512. Ako je potrebna još veća zaštita onda se mogu koristiti i asimetrični algoritmi u sklopu JWT, kao što je RSA. 
+Nakon autentifikacije korisnika, čuva se njegovog jwt tokena za praćene sesije na korisničkoj strani, na osnovu kojeg može da se predstavi serverskoj strani i pristupati određenim servisima. Svaki token ima predodređeno vrijeme trajanja, tj. koliko dugo može korisnik da pristupa serverskoj strani bez potrebe za ponovnom autentifikacijom. Ako se korisnik izloguje iz aplikacije, a njegov token je jos neko vrijeme validan to ostavlja mogućnost korištena, tj. da napadač vrši akcije koje su bile dostupne tom korisniku. Napadač ako dođe u posjed tokena dok je još uvijek validan, da li time što se token skladištio na neadekvatan način kao što je local storage, koji je dostupan JavaScript kodu, ili neki drugi, može da iskoristi taj token i predstavlja se kao taj korisnik a da nije morao da sazna ni korisničko ime i lozinku.
+
+### Posljedice problema
+
+Napadač, koji nije uopšte ni autentifikovan na aplikaciju ni autorizovan ni za jednu aktivnost, može da vrši nedozvoljene radnje unutar aplikacije, da dođe do određenih informacija, piše, briše ili mijenja podatke u bazi podataka. Ograničenja napadača unutar aplikacije su jednaka ograničenjima koja ima korisnik čiji token je uzeo napadač. Još jedan ograničavajući faktor predstavlja vrijeme trajanja tokena. ono može da zavisi i da da napadaču nekoliko minuta do nekoliko sati. Ne preporučuje se da token bude validan duže od tog perioda. 
+Na Slici 9. prikazan je token korinika koji se ulogovao u aplikaciju i zatim izlogovao. Njegov token je bio validan još neko vrijeme i može se zloupotrijebiti. Na Slici 10. je prikazan u Postmanu uspješan get zahtjev u aplikaciji DocumentSystem sa tokenom korisnika, koji se izlogovao iz aplikacije.
+
+<img width="953" alt="Screenshot 2023-11-28 011307" src="https://github.com/Ruzica74/sigurnost/assets/84454813/f1b87730-a198-4937-9302-58fcf3cf03d1">
+
+(Slika 9.)
+
+<img width="386" alt="Screenshot 2023-11-28 011542" src="https://github.com/Ruzica74/sigurnost/assets/84454813/0a3c47bb-d767-4c5d-80ed-c4ea036b8406">
+
+(Slika 10.)
+
+### Rješenja problema
+
+Postoji više načina da se smanji vjerovatnoća dešavanja ovog problema ili da se riješi u potpunosti, ali sa nekim drugim sigurnosnim izazovima. Prvi metod jeste da se odredi relativno kratko vrijeme trajanja JWT tokena. Tada napadač ne raspolaže velikim vremenskim periodom i time se smanjuje šteta koju može da nanese ili se eliminiše uopšte mogućnost napada. Drugi metod je pravljenje crnih lista za tokene. Ideja je jada se korisnik izloguje iz aplikacije da se njegov token stavlja na crnu listu. Crna lista se čuva na serverskoj strani i svaki put kada server dobija token od korisnika provjerava se da li je taj token na crnoj listi ili ne. Ako je token na crnoj listi, komunikacija između klijenta i servera se neće odvijati uspješno. Ovaj metod je pogodan za manje do srednje aplikacije, jer treba voditi računa o čuvanju crne liste i uklanjanju tokena nakon što im prođe rok trajanja. Treće rješenje jeste mehanizam osvježavanja tokena. Kada se korisnik inicijalno uloguje u aplikaciju dobija pored tokena za autentifikaciju, sada dobija i token za osvježavanje koji ima duži rok trajanja od autentifikacionog tokena. Na taj način kada istekne rok trajanja autentifikacionog tokena, korisnik ne mora opet da se predstavi aplikaciji i potvrdi svoj identitet već se novi token dobavlja prije nego što istekne stari token, na osnovu tokena za osvježavanje. Kada server potvrdi da je token za osvježavanje validan izdaje se novi token korisniku i ovaj proces može da se ponavlja sve dok važi token za osvježavanje. Ovaj pristup ima i svoje mane kao što su potreba za čuvanje dva tokena i ako napadač dođe u posjed tokena za osvježavanje posljedice mogu biti gore.
