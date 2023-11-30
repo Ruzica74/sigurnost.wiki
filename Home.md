@@ -99,10 +99,17 @@ Jedna od funkcionalnosti DocumentSystema jeste da bolježi kada se u sistemu obr
 
 ## Posljedice problema
 
-Posljedice kod kreiranja posebnog endpointa za unošenje logova jeste što autentifikovan korisnik, koji ima rolu korisnika ili administratora dokumenata, može bez ikakvih problema da kreira logove za brisanja datoteka ili direktorijuma, koja se upošte nisu desila, i da stavi da je to uradio bilo koji korisnik sistema. Potencijalni ulogovani maliciozni korisnik sistema sve potrebne informacije može da pronađe čak i na alatu za razvoj unutar pregledača i da pošalje zahtjev direktno na back-end. Na Slici 13. je prikazan POST zahtjev koji je poslat sa JWT tokenom klijenta za brisanje datoteke, koje se nikad nije desilo. Podaci su izmjijenjeni u bazi podataka od strane malicioznog korisnika, zbog pogrešne implementacije. Dodavanje logova je aktivnost koja je trebala da se vrši automatski i za koju ni jedan korisnik ne bi trebao da ima autorizaciju. 
+Posljedice kod kreiranja posebnog endpointa za unošenje logova jeste što autentifikovan korisnik, koji ima rolu korisnika ili administratora dokumenata, može bez ikakvih problema da kreira logove za brisanja datoteka ili direktorijuma, koja se upošte nisu desila, i da stavi da je to uradio bilo koji korisnik sistema. Potencijalni ulogovani maliciozni korisnik sistema sve potrebne informacije može da pronađe čak i na alatu za razvoj unutar pregledača i da pošalje zahtjev direktno na back-end. Na Slici 13. je prikazan POST zahtjev koji je poslat sa JWT tokenom klijenta za brisanje datoteke, koje se nikad nije desilo. Podaci su izmjijenjeni u bazi podataka od strane malicioznog korisnika, zbog pogrešne implementacije. Na Slici 14. se može vidjeti upisana zabilješka brisanja datoteke koja je napravljena zahtjevom iz Slike 13. Dodavanje logova je aktivnost koja je trebala da se vrši automatski i za koju ni jedan korisnik ne bi trebao da ima autorizaciju. 
 
+<img width="450" alt="Screenshot 2023-11-30 181508" src="https://github.com/Ruzica74/sigurnost/assets/84454813/50feba8f-b020-462c-b7fc-d5689b0aba9a">
 
+(Slika 13.)
+
+<img width="221" alt="Screenshot 2023-11-30 181533" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6292bfe5-fce3-4abf-8e4d-ee4e48a20fb1">
+
+(Slika 14.)
 
 ## Rješenje problema
 
+Ispravan način da se izvrši bilježenje brisanja datoteka ili direktorijuma jeste iz samog kontrolera, koji obrađuje zahtjev za brisanje datoteke ili direktorijuma. Aplikacija bi trebala da ima minimalan broj endpointa, koji obezbjeđuju njeno normalno funkcionisanje. Svaki endpoint je jedan vise ulaz u aplikaciju o čijoj bezbjednosti i održavanju treba voditi računa. Posebno treba obratiti pažnju da se ne daju dozvole korisnicima za radnje koje oni direktno i ne bi trebalo da izvršavaju. Ako je korisnik maliciozan i postane svjestan skrivenih aktivnosti koje može da izvrši, ništa ga ne sprječava da zloupotrijebi te funkcionalnosti. To dovodi do zaključka da korisniku treba dati minimalne privilegije u okviru aplikacije, tako da može da izvrši samo ono što je neophodno i ništa više.
 
