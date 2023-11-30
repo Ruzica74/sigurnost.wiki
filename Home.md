@@ -99,8 +99,7 @@ Jedna od funkcionalnosti DocumentSystema jeste da bolježi kada se u sistemu obr
 
 ## Posljedice problema
 
-Posljedice kod kreiranja posebnog endpointa za unošenje logova jeste što autentifikovan korisnik, koji ima rolu korisnika ili administratora dokumenata, može bez ikakvih problema da kreira logove za brisanja datoteka ili direktorijuma, koja se upošte nisu desila, i da stavi da je to uradio bilo koji korisnik sistema. Potencijalni maliciozni korisnik sistema ima sve potrebne informacije za slanje zahtjeva direktno na back-end. Na Slici 13. je prikazan 
-POST zahtjev koji je poslat sa JWT tokenom klijenta za brisanje datoteke, koje se nikad nije desilo. Podaci su izmjijenjeni u bazi podataka zbog pogrešne implementacije. Dodavanje logova je aktivnost koja bi trebala da se vrši automatski i za koju ni jedan korisnik ne bi trebao da ima autorizaciju. 
+Posljedice kod kreiranja posebnog endpointa za unošenje logova jeste što autentifikovan korisnik, koji ima rolu korisnika ili administratora dokumenata, može bez ikakvih problema da kreira logove za brisanja datoteka ili direktorijuma, koja se upošte nisu desila, i da stavi da je to uradio bilo koji korisnik sistema. Potencijalni ulogovani maliciozni korisnik sistema sve potrebne informacije može da pronađe čak i na alatu za razvoj unutar pregledača i da pošalje zahtjev direktno na back-end. Na Slici 13. je prikazan POST zahtjev koji je poslat sa JWT tokenom klijenta za brisanje datoteke, koje se nikad nije desilo. Podaci su izmjijenjeni u bazi podataka od strane malicioznog korisnika, zbog pogrešne implementacije. Dodavanje logova je aktivnost koja je trebala da se vrši automatski i za koju ni jedan korisnik ne bi trebao da ima autorizaciju. 
 
 
 
