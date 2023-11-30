@@ -106,7 +106,7 @@ Posljedice kod kreiranja posebnog endpointa za unošenje logova jeste što auten
 
 (Slika 13.)
 
-<img width="300" alt="Screenshot 2023-11-30 181533" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6292bfe5-fce3-4abf-8e4d-ee4e48a20fb1">
+<img width="370" alt="Screenshot 2023-11-30 181533" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6292bfe5-fce3-4abf-8e4d-ee4e48a20fb1">
 
 (Slika 14.)
 
