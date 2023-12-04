@@ -5,7 +5,7 @@ Kontrola pristupa treba da obezbijedi da korisnici mogu da djeluju samo u okviru
 
 ***
 
-## 1. problem 
+## 1. problem (Greške u implementaciji rola)
 
 ### Opis problema
 
@@ -58,7 +58,7 @@ Posljedice greške u implementaciji po DocumentSystem jesu da korisnik, koji ima
 Da bi se spriječilo ovakvo ponašanje aplikacije na back-end strani rolama moraju se dodijeliti permisije na ispravan način. Dozvole za vršenje određenih GET, POST, PUT i DELETE zahtjeva ne smije imati niko drugi osim role, koja bi trebala da ih izvršava. 
 Naravno, poželjno je da i na front-end strani konfiguracija bude ispravna, da bi se što manje olakšao zadatak malicioznim korisnicima. U ovom slučaju to je dozvola pristupa stranicama samo rolama za koje je namijenjena određena stranica.
 
-## 2. problem
+## 2. problem (Korištenje JWT tokena nakon odjave korisnika)
 
 ### Opis problema
 
@@ -82,7 +82,7 @@ Na Slici 9. prikazan je token korinika koji se ulogovao u aplikaciju i zatim izl
 
 Postoji više načina da se smanji vjerovatnoća dešavanja ovog problema ili da se riješi u potpunosti, ali sa nekim drugim sigurnosnim izazovima. Prvi metod jeste da se odredi relativno kratko vrijeme trajanja JWT tokena. Tada napadač ne raspolaže velikim vremenskim periodom i time se smanjuje šteta koju može da nanese ili se eliminiše uopšte mogućnost napada. Drugi metod je pravljenje crnih lista za tokene. Ideja je da kada se korisnik izloguje iz aplikacije da se njegov token stavlja na crnu listu. Crna lista se čuva na serverskoj strani i svaki put kada server dobija token od korisnika provjerava se da li je taj token na crnoj listi ili ne. Ako je token na crnoj listi, komunikacija između klijenta i servera se neće odvijati uspješno. Ovaj metod je pogodan za manje do srednje aplikacije, jer treba voditi računa o čuvanju crne liste i uklanjanju tokena nakon što im prođe rok trajanja. Treće rješenje jeste mehanizam osvježavanja tokena. Kada se korisnik inicijalno uloguje u aplikaciju pored tokena za autentifikaciju, sada dobija i token za osvježavanje koji ima duži rok trajanja od autentifikacionog tokena. Na taj način kada istekne rok trajanja autentifikacionog tokena, korisnik ne mora opet da se predstavi aplikaciji i potvrdi svoj identitet već se novi token dobavlja prije nego što istekne stari token, na osnovu tokena za osvježavanje. Kada server potvrdi da je token za osvježavanje validan izdaje se novi token korisniku i ovaj proces može da se ponavlja sve dok važi token za osvježavanje. Ovaj pristup ima i svoje mane kao što su potreba za čuvanje dva tokena i ako napadač dođe u posjed tokena za osvježavanje posljedice mogu biti gore. Napadaču je time omogućeno da izdaje autentifikacione tokene na duži vremenski period, kao što je nekoliko dana.
 
-## 3. problem
+## 3. problem (Greška u implementaciji endpointa)
 
 ### Opis problema
 
