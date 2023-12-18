@@ -47,10 +47,37 @@ Slika 5.
 
 Slika 6.
 
-Tajni ključ koji se koristi za potpisivanje JWT tokena se nalazi u datoteci aplication.properties, te je prikazan na Slici 7. Tajnost ključa je jedna od najznačajnihih stvaki za pravilno funkcionisanje JWT tokena. Iako se taj ključ skladišti na adekvatan način, postoji opet opasnost u slučaju da se koristi ključ koji se lako može provaliti pogađanjem ili brut-force metodom. Brute-force metoda se služi pokušajem i greškom da dođe do određenog tajnog ključa, a primjenjuje se i za otkirvanje šifara ili login kredencijala. U ovom slučaju brut-force metodu ili pogađanje ključa čini mogućim ako programer zaboravi da promijeni podrazumijevani ili placeholder ključ. Često prilikom razvoja aplikacije dešava se da se kopiraju isječci koda koji se nađu online, među kojima budu i hardkodovani ključevi dati kao primjer. Koristeći listu dobro poznatih ključeva, koji se nalazi na sledećoj stranici https://github.com/wallarm/jwt-secrets/blob/master/jwt.secrets.list, može biti trivijalno zadobijanje tajnog ključa.
+Tajni ključ koji se koristi za potpisivanje JWT tokena se nalazi u datoteci aplication.properties, te je prikazan na Slici 7. Tajnost ključa je jedna od najznačajnihih stvaki za pravilno funkcionisanje JWT tokena. Iako se taj ključ skladišti na adekvatan način, postoji opet opasnost u slučaju da se koristi ključ koji se lako može provaliti pogađanjem ili brut-force metodom. Brute-force metoda se služi pokušajem i greškom da dođe do određenog tajnog ključa, a primjenjuje se i za otkirvanje šifara ili login kredencijala. U ovom slučaju brut-force metodu ili pogađanje ključa čini mogućim ako programer zaboravi da promijeni podrazumijevani ili placeholder ključ. Često prilikom razvoja aplikacije dešava se da se kopiraju isječci koda koji se nađu online, među kojima budu i hardkodovani ključevi dati kao primjer. Koristeći listu dobro poznatih ključeva, koji se nalazi na sledećoj stranici https://github.com/wallarm/jwt-secrets/blob/master/jwt.secrets.list, može biti trivijalno zadobijanje tajnog ključa. Na Slici 8. je prikazan isječak iz liste dobro poznatih ključeva, među kojima se nalazi i ključ koji je korišten u aplikaciji.
 
 <img width="700" alt="Screenshot 2023-12-18 161149" src="https://github.com/Ruzica74/sigurnost/assets/84454813/0f2e149c-49d6-4500-9d18-19fb655270d4">
 
 Slika 7.
 
+<img width="700" alt="Screenshot 2023-12-18 181028" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b76c8d95-fc75-4290-961b-ff9c779ea655">
 
+Slika 8.
+
+Da bi napadač saznao da se ključ zaista nalazi u listi dobro poznatih ključeva, brut-force napad može da izvrši 
+ u komandnoj liniji uz pomoć hashcat-a. Ovaj alat dolazi već instaliran u Kali distribuciji Linux-a, a može se i manualno instalirati. Za ovo je potrebno samo da napadač ima validno potpisan JWT token i listu ključeva. Nakon toga se pokreće komanda prikazana na Slici 9. 
+
+<img width="600" alt="Screenshot 2023-12-18 183208" src="https://github.com/Ruzica74/sigurnost/assets/84454813/890caabd-afbf-43a3-9894-bcd07eaf1c1a">
+
+Slika 9.
+
+Hashcat će zatim potpisivati zaglavlje i tijelo tokena sa svakim ključem u listi i porediti ga sa postojećim potpisom dobijenim od servera. Ako se ijedan ključ poklapa dobiće se ispis u formatu prikazanom na Slici 10. Sve ovo se izvršava  veoma brzo na lokalnoj mašini i nema nikakvih poziva ka serveru. Nakon otkrivanja tajnog ključa, napadač može da generiše validan potpis za bilo koje zaglavlje i tijelo.
+
+<img width="600" alt="Screenshot 2023-12-18 183500" src="https://github.com/Ruzica74/sigurnost/assets/84454813/a0504079-bc94-43dc-9767-b7f54279358d">
+
+Slika 10. 
+
+### Posljedice problema
+
+Kada se kreira token, serveri uobičajeno ne čuvaju informacije o JWT tokenima koje izdaju. Tako da je svaki token entitet za sebe. Kao posljedica ovoga server ne zna koje informacije se originalno nalaze u tokenu niti koji je originalni potpis. Ukoliko napadač dođe u posjed ključa kojim se potpisuje JWT token, ništa ga ne sprječava da kreira sam tokene sa bilo kojim vrijednostima u zaglavlju i tijelu tokena i zatim potpiše taj token sa validnim potpisom koristeći tajni ključ. Kolike izmjene može da napravi napadač unutar tokena koji šalje zavisi i od toga kako aplikacija provjerava token, tj. da li uopšte provjerava navedene informacije o korisniku koji vrši akcije tokenom. Informacije koje se nalaze u tokenu koji izdaje DocumentSystem aplikacija su korisničko ime, vrijeme isticanja tokena, rola i id korisnika, što je prikazano na Slici 6. Na Slici 11. je prikazana funkcija _doFilterInternal_ koja se koristi za validiranje tokena pri svakom zahtjevu poslanom ka serveru. Nakon što se provjeri potpis i validnost tokena, preuzimaju se informacije o korisniku iz tokena, među kojima je i rola korisnika. Pored toga što napadač može da se prijavi onda na aplikaciju sa validnim tokenom, on može i potencijalno da izvrši eskalaciju privilegija te dodijeli sebi administratorska prava. Ovakva vrsta napada već spada u pokvarenu kontrolu pristupa, ali često jedan napad se ne može samo kvalifikovati u samo jednu vrstu problema već se prepliće više vrsta napada.
+
+<img width="900" alt="Screenshot 2023-12-18 185430" src="https://github.com/Ruzica74/sigurnost/assets/84454813/3be56a2b-16b0-467f-a1e2-6270ead1447f">
+
+Slika 11.
+
+### Rješenja problema
+
+Korištenje sigurnih kriptografskih algoritama i tehnika, ne znači da je posao oko sigurnosti i zaštite gotov i da se nikakav napad ne može uspješno izvršiti. Ako se ne vodi računa o tome kakvi ključevi se koriste i kako se oni skladište i dijele u slučaju da je to potrebno, može opet doći do probijanja sistema. Implementacija ima veliki uticaj na to koji stepen sigurnosti će se postići. Rješenje navedenog problema se može postići tako što će se promijeniti tajni kljuć, tako da se ne nalazi na listi dobro poznatih ključeva. Poželjno je da ključ bude što veće dužine i da se sastoji od stringa slučajno odabranih karaktera. Potrebno je voditi računa da se isprave sve postavke sistema, koje su se koristile u toku razvoja aplikacije, a koje bi potencijalno mogle da ugroze sistem. Prevencija se u dobrom slučaju se vrši potpunim razumijevanjem kako funkcioniše JWT mehanizam i koje sve sigurnosne implikacije ima. 
