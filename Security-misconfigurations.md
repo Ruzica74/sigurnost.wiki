@@ -23,7 +23,7 @@ Na Slici 2. prikazano je da postoji administratorski nalog koji ima korisničko 
 
 Slika 2.
 
-<img width="366" alt="Screenshot 2023-12-19 165749" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6098fee9-b26b-4fc4-b5f8-0b741f9c0692">
+<img width="600" alt="Screenshot 2023-12-19 165749" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6098fee9-b26b-4fc4-b5f8-0b741f9c0692">
 
 Slika 3.
 
