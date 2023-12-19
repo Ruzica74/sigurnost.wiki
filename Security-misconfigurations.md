@@ -19,7 +19,7 @@ Kada se radi o aplikacijama koje nisu široko rasprostranjene i nema lista pozna
 
 Na Slici 2. prikazano je da postoji administratorski nalog koji ima korisničko ime admin. Lozinka je, takođe admin, što potvrđuje Slika 3. u kojoj je prikazana riječ admin heširana Bcrypt hešing funkcijom, koja se se koristi u bazi podataka za zaštitu lozinke, kako se ne ni čuvala u plain text-u. Napadač ako pokuša kombinaciju kredencijala 'admin - admin', moći će da 
 
-<img width="900" alt="Screenshot 2023-12-19 165717" src="https://github.com/Ruzica74/sigurnost/assets/84454813/c0ad1904-935f-4cfc-8f56-993f196ebb4a">
+<img width="700" alt="Screenshot 2023-12-19 173133" src="https://github.com/Ruzica74/sigurnost/assets/84454813/9b65bdfe-2081-4e05-a32d-832ecfee1db4">
 
 Slika 2.
 
