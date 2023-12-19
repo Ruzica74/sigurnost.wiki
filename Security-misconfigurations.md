@@ -7,7 +7,7 @@ Najčešće greške u konfiguraciji sistema su korištenje software sa poznatim 
 
 ***
 
-### Opis problema (Ostavljanje defaultnih podešavanja)
+### Opis problema (Ostavljanje defaultnih kredencijala)
 
-Unutar aplikacije DocumentSystem postoji više vrsta korisnika: administrator sistema, administrator dokumenata i klijent. Najveće privilegije u radu sa dokumentima posjeduje aministrator dokumenata. Kao i većina sistema i ovaj sistem ima administratorski nalog. Prilikom razvoja aplikacije česta je praksa da se za administratorske naloge dodijele kredencijali koji se lako pamte, kao što je "admin" u svrhe korisničkog imena i lozinke.  
+Unutar aplikacije DocumentSystem postoji više vrsta korisnika: administrator sistema, administrator dokumenata i klijent. Najveće privilegije u radu sa dokumentima posjeduje aministrator dokumenata. Kao i većina sistema i ovaj sistem ima administratorski nalog. Nerijetko se dešava da 
 
