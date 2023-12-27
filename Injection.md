@@ -59,4 +59,4 @@ Slika 5.
 
 Slika 6.
 
-U aplikaciji bi se trebalo popraviti prikazivanje stack trace-a u odgovoru sa greškom. Iako nisu bili sadržani podaci o bazi podataka, napadač potencijalno može da iskoristi te informacije za neke druge maliciozne radnje. Što manje podataka dostavimo napadaču. to će imati manje izvora da vrši eksploatacije. 
+U aplikaciji bi se trebalo popraviti prikazivanje stack trace-a u odgovoru sa greškom. Iako nisu bili sadržani podaci o bazi podataka, napadač potencijalno može da iskoristi te informacije za neke druge maliciozne radnje. Što manje podataka dostavimo napadaču, to će imati manje izvora da vrši eksploatacije. 
