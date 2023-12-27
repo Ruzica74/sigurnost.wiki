@@ -15,7 +15,7 @@ Klasični SQL napadi podrazumijevaju da napadač koristi isti komunikacioni kana
 
 Takav jedan napad izvršen je na aplikaciju Korisnici, koja se nalazi u sklopu DocumentSystem-a. Na Slici 1. je prikazan POST zahtjev za logovanje korisnika, koji kao korisničko ime šalje sledeće __"admin' AND 1=CONVERT(int, (SELECT @@version));"__. Input za korisničko ime je iskorišten za napad. Napadom se pokušalo doći do informacije koju verziju sistema za baze podataka koristi aplikacija. Pretpostavljeno je da postoji nalog sa korisničkim imenom admin. __"(SELECT @@version)"__ je upit koji vraća informaciju o verziji baze podataka. __"CONVERT(datatype, expression)"__ dio payload-a je funkcija koja treba da promijeni tip podatka expression u tip datatype, a pošto u primjeru informacija o verziji baze podataka pokušava da se konvertuje u int doći će do greške i generisaće se poruka o tome. __"1=CONVERT(int, ...)"__ je logički uslov koji osigurava da će se dio upita, koji stvara grešku, uvijek izvršiti jer će uslov biti uvijek ispunjen. Da je napad uspješno izvršen ispisala bi se poruka o grešci kao što je prikazana na Slici 2. Međutim, napad nije bio uspješan i vraćena poruka o grešci ne otkriva nikakve podatke o bazi podataka u tijelu odgovora, kao što je prikazano na Slici 1.
 
-<img width="850" alt="Screenshot 2023-12-26 221118" src="https://github.com/Ruzica74/sigurnost/assets/84454813/c4b61536-2735-415b-93c0-02bd086d5db6">
+<img width="900" alt="Screenshot 2023-12-26 221118" src="https://github.com/Ruzica74/sigurnost/assets/84454813/c4b61536-2735-415b-93c0-02bd086d5db6">
 
 Slika 1.
 
