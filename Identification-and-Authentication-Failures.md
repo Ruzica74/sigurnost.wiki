@@ -16,3 +16,9 @@ Napadači mogu dolaći u posjed kredencijala phishing napadima ili na osnovu dat
 Nakon što je napadač došao došao u posjed ukradenih kredencijala, može i da ih isproba na aplikaciji DocumentSystem. Ako je neki korisnik upotrijebio isto korisničko ime i lozinku koje koristi na DocumentSystemu i na drugoj aplikaciji, čiji su kredencijali ukradeni, dolazi do problema. Ukoliko prijava bude uspješna, napadač zna da ima set validnih kredencijala. 
 
 <img width="800" alt="Screenshot 2024-02-04 234221" src="https://github.com/Ruzica74/sigurnost/assets/84454813/7e97cc57-b962-4cd2-a24f-e24d5286a714">
+
+Slika 1.
+
+Na Slici 1. je ilustrovan credential stuffing napad. Iz baze podataka website-a acme.com su ukradeni kredencijali. Napadač uzima kredencijale i pokušava sa njima da se uloguje na tri različita website-a, u potrazi za uspješnim logovanjem. Na dijagramu je prikazano da u ovom slučaju u prvoj aplikaciji postoji jedno uspješno prijavljivanje, dok u drugoj aplikaciji postoje dva uspješna prijavljivanja i u trećoj aplikaciji nema uspješnih prijavljivanja. Zahvaljujući ponavljanju kredencijala napadač sada može da pristupi tri različita naloga.
+
+
