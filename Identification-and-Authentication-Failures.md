@@ -28,13 +28,15 @@ Napadač može da uradi sve što i korisnik može da uradi unutar aplikacije Doc
 ### Rješenja problema
 
 Prvenstvena mjera zaštite je višefaktorska autentifikacija. Ona podrazumijeva da se obezbijede dva ili više verifikacionih faktora da bi korisnik dobio pristup nalogu aplikacije. Pored korisničkog imena i šifre potrebno je dostaviti još jedan ili više metoda identifikacije. Potrebno je da dodatni verifikacioni faktor spada u razlićitu grupu autetifikacionih metoda. Postoje tri glavna faktora u višefaktorskoj autentifikaciji: 
-* Nešto što osoba zna - to je obišno lozinka ili pin
-* Nešto što osoba posjeduje - to može biti fizički uređaj, kao što je pametni telefon na koji će primiti jednokratni kod 
-* Nešto što osoba jeste - uključuje biometriju, a može biti: otisak prsta, skeniranje mrežnjače ili prepoznavanje lica
-Kada se kombinuju dva ili više faktora jako je teško da napadač uspije da se uspješno prijavi na nalog nekog korisnika čak iako zna kredencijale. Postavlja se dodatni sloj zaštite i prijavljivanje na aplikaciju postaje komplikovanije. 
-
-U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre, a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon. Na Slici 2. je prikazan slijed događaja prilkom prijave korisnika na aplikaciju korištenjem ovog tipa dvofaktorske autentifikacije.
+* Nešto što osoba zna - to je obišno lozinka ili pin (prikazan unos lozinke kao prvi korak na Slici 2.)
+* Nešto što osoba posjeduje - to može biti fizički uređaj, kao što je pametni telefon na koji će primiti jednokratni kod (prikazano kao drugi korak na Slici 2.)
+* Nešto što osoba jeste - uključuje biometriju, a može biti: otisak prsta, skeniranje mrežnjače ili prepoznavanje lica (prikazano očitavanje otiska prsta kao treći korak na Slici 2.)
+Kada se kombinuju dva ili više faktora jako je teško da napadač uspije da se uspješno prijavi na nalog nekog korisnika čak iako zna kredencijale. Postavlja se dodatni sloj zaštite i prijavljivanje na aplikaciju postaje komplikovanije.
 
 <img width="800" alt="Screenshot 2024-02-05 001446" src="https://github.com/Ruzica74/sigurnost/assets/84454813/fc09b4c1-b94e-4f58-82fe-d323f2779640">
 
 Slika 2.
+
+U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre, a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon. 
+
+
