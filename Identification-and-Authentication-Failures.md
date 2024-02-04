@@ -5,3 +5,14 @@ Identifikacija i autentifikacija predstavljaju dva najvažnija procesa prilikom 
 
 Primjeri identifikacionih i autentifikacionih otkaza jesu ako aplikacija dozvoli sljedeće: automatizovane napade punjenjem pristupnih kredencijala, brut force napade na kredencijale, korištenje dobro poznatih ili slabih šifri od strane korisnika itd. Aplikacije mogu imati identifikacione i autentifikacione otkaze u slučaju da: prikazuju ID sesiju u URL-u, više puta koriste jedan ID za praćenje sesije, ne stavlja ID sesije u neaktivno stanje na adekvatan način, čuva lozinku u izvornom obliku ili koristi slabe hash funkcije za čuvanje lozinke itd. 
 
+***
+
+### Opis problema (Napad punjenjem pristupnih kredencijala - credential stuffing)
+
+Korisnici često znaju da koriste iste parove korisničkog imena i šifre za različite naloge, tj. u različitim aplikacijama. Ako napadači dođu u posjed tih kredencijala oni mogu da pokušaju da ih iskoriste i u login formama drugih aplikacija, te mogu zloupotrijebiti tuđe naloge.
+
+Napadači mogu dolaći u posjed kredencijala phishing napadima ili na osnovu data breach-a. Phishing napadi (napadi ribarenja) upotrebljavaju prevarantske metode da bi došli osjetljivih podataka kao što su korisničko ime i šifra, bankovni podaci i drugi lični podaci. Često se upotrebljavaju lažnih email-ova, poruka ili website-ova, koji su maskirani da izgledaju kao legitimni i manipulišu ciljane pojedince. Neki od primjera jesu kada napadač šalje email ili poruku koja dolazi navodno od poznatih ili legitimnih izvora i sadrže uznemiravajuće podatke i navode primaoca da klikne na link ili da neke osjetljive podatke. Linkovi mogu da vode i do login-a za odabranu aplikaciju od strane napadača koja djeluje kao da je legitimna, međutim kreirana je od strane napadača da bude što vjerodostojnije i služi za preuzimanje kredencijala. Data breach (curenje podataka) predstavlja predočavanje privatnih, povjerljivih ili na drugi način osjetljivih podataka u nesigurno okruženje, do čega može doći slučajno ili planiranim napadom. Velike korporacije su glavne mete ovih napada, zbog količine podataka koji mogu da se izvuku, međutim i manji sistemi mogu biti meta napada jer uglavnom se nađu kupci za sve vrste ukradenih podataka.
+
+Nakon što je napadač došao došao u posjed ukradenih kredencijala, može i da ih isproba na aplikaciji DocumentSystem. Ako je neki korisnik upotrijebio isto korisničko ime i lozinku koje koristi na DocumentSystemu i na drugoj aplikaciji, čiji su kredencijali ukradeni, dolazi do problema. Ukoliko prijava bude uspješna, napadač zna da ima set validnih kredencijala. 
+
+<img width="325" alt="Screenshot 2024-02-04 234221" src="https://github.com/Ruzica74/sigurnost/assets/84454813/7e97cc57-b962-4cd2-a24f-e24d5286a714">
