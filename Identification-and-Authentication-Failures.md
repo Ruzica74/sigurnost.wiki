@@ -21,4 +21,15 @@ Slika 1.
 
 Na Slici 1. je ilustrovan credential stuffing napad. Iz baze podataka website-a acme.com su ukradeni kredencijali. Napadač uzima kredencijale i pokušava sa njima da se uloguje na tri različita website-a, u potrazi za uspješnim logovanjem. Na dijagramu je prikazano da u ovom slučaju u prvoj aplikaciji postoji jedno uspješno prijavljivanje, dok u drugoj aplikaciji postoje dva uspješna prijavljivanja i u trećoj aplikaciji nema uspješnih prijavljivanja. Zahvaljujući ponavljanju kredencijala napadač sada može da pristupi tri različita naloga.
 
+### Posljedice problema
+
+Napadač može da uradi sve što i korisnik može da uradi unutar aplikacije DocumentSystem, to zavisi od role korisnika unutar sistema. Role korsnika i odgovarajuće aktivnosti u sistemu su prethodno opisane. Što je veća odgovornost role, to su mogućnosti veće. Osim toga što ima pristup sistemu, napadač može potencijalno da proda kredencijale da bi ga mogli koristiti i drugi napadači, kao dobro poznate kredencijale.
+
+### Rješenja problema
+
+Prvenstvena mjera zaštite je višefaktorska autentifikacija. Ona podrazumijeva da se obezbijede dva ili više verifikacionih faktora da bi korisnik dobio pristup nalogu aplikacije. Pored korisničkog imena i šifre potrebno je dostaviti još jedan ili više metoda identifikacije. Potrebno je da dodatni verifikacioni faktor spada u razlićitu grupu autetifikacionih metoda. Postoje tri glavna faktora u višefaktorskoj autentifikaciji: 
+* Nešto što osoba zna - to je obišno lozinka ili pin
+* Nešto što osoba posjeduje - to može biti fizički uređaj, kao što je pametni telefon na koji će primiti jednokratni kod 
+* Nešto što osoba jeste - uključuje biometriju, a može biti: otisak prsta, skeniranje mrežnjače ili prepoznavanje lica
+
 
