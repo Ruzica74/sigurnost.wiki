@@ -47,9 +47,11 @@ Slika 3.
 
 Slika 4.
 
-<img width="400" alt="WhatsAppImage" src="https://github.com/Ruzica74/sigurnost/assets/84454813/907831fe-103f-4dbe-a250-5c690afc58f2">
-
-
 ![WhatsAppImageCut](https://github.com/Ruzica74/sigurnost/assets/84454813/884a9f3b-9eeb-4580-a969-31d929faceab)
 
 Slika 5.
+
+<img width="500" alt="Screenshot 2024-02-05 221725" src="https://github.com/Ruzica74/sigurnost/assets/84454813/d16ee38a-7d90-47d8-98f3-015634a6b51a">
+
+Slika 6.
+
