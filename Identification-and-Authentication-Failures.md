@@ -37,6 +37,24 @@ Kada se kombinuju dva ili više faktora jako je teško da napadač uspije da se 
 
 Slika 2.
 
-U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre, a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon. 
+U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre, a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon. Na Slici 3. je prikazana forma za unošenje korisničkog imena i lozinke, kao prvog faktora identifikacije korianika. Na Slici 4. je prikazan unos sms poruke
+
+<img width="600" alt="Screenshot 2024-02-05 220609" src="https://github.com/Ruzica74/sigurnost/assets/84454813/cefe98ba-e601-4c3a-9ff8-a660490a2f1c">
+
+Slika 3.
+
+<img width="600" alt="Screenshot 2024-02-05 221250" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b8c3bb95-03f5-481c-9c13-fee32b7ca584">
+
+Slika 4.
+
+<img width="600" alt="WhatsAppImage" src="https://github.com/Ruzica74/sigurnost/assets/84454813/907831fe-103f-4dbe-a250-5c690afc58f2">
 
 
+
+
+
+
+
+<img width="336" alt="Screenshot 2024-02-05 221725" src="https://github.com/Ruzica74/sigurnost/assets/84454813/6e7df4b1-b38f-4a30-8b44-13a9f62779c3">
+
+Slika 5.
