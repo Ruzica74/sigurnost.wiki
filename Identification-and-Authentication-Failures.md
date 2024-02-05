@@ -51,7 +51,7 @@ Slika 4.
 
 Slika 5.
 
-<img width="500" alt="Screenshot 2024-02-05 221725" src="https://github.com/Ruzica74/sigurnost/assets/84454813/d16ee38a-7d90-47d8-98f3-015634a6b51a">
+<img width="700" alt="Screenshot 2024-02-05 221725" src="https://github.com/Ruzica74/sigurnost/assets/84454813/d16ee38a-7d90-47d8-98f3-015634a6b51a">
 
 Slika 6.
 
