@@ -37,7 +37,7 @@ Kada se kombinuju dva ili više faktora jako je teško da napadač uspije da se 
 
 Slika 2.
 
-U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre (Slika 3), a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon (Slika 4). Na Slici 5. je prikazan format jednokratnog tokena koji se dobije putem SMS poruke.
+U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre (Slika 3), a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon (Slika 4). Na Slici 5. je prikazan format jednokratnog tokena u vidu osam simbola (obuhvata alfabet i cifre 0-9), koji se dobije putem SMS poruke.
 
 <img width="500" alt="Screenshot 2024-02-05 220609" src="https://github.com/Ruzica74/sigurnost/assets/84454813/cefe98ba-e601-4c3a-9ff8-a660490a2f1c">
 
@@ -55,3 +55,4 @@ Slika 5.
 
 Slika 6.
 
+Na Slici 6. prikazan je isječak koda iy backen
