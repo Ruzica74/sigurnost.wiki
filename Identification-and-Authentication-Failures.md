@@ -39,11 +39,11 @@ Slika 2.
 
 U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdje prvi faktor autentifikacije prestavljaja unošenje korisničkog imena i šifre, a drugi faktor je unošenje jednokratnog tokena koji je korisnik dobio putem SMS poruke na pametni telefon. Na Slici 3. je prikazana forma za unošenje korisničkog imena i lozinke, kao prvog faktora identifikacije korianika. Na Slici 4. je prikazan unos sms poruke
 
-<img width="400" alt="Screenshot 2024-02-05 220609" src="https://github.com/Ruzica74/sigurnost/assets/84454813/cefe98ba-e601-4c3a-9ff8-a660490a2f1c">
+<img width="500" alt="Screenshot 2024-02-05 220609" src="https://github.com/Ruzica74/sigurnost/assets/84454813/cefe98ba-e601-4c3a-9ff8-a660490a2f1c">
 
 Slika 3.
 
-<img width="400" alt="Screenshot 2024-02-05 221250" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b8c3bb95-03f5-481c-9c13-fee32b7ca584">
+<img width="500" alt="Screenshot 2024-02-05 221250" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b8c3bb95-03f5-481c-9c13-fee32b7ca584">
 
 Slika 4.
 
