@@ -51,8 +51,10 @@ Slika 4.
 
 Slika 5.
 
+Na Slici 6. prikazan je isječak koda sa backend-a, gdje se nalazi kontroler koji šalje SMS poruku korisniku. Nakon što je korisnik uspješno unio korisničko ime i lozinku poziva se endpoint sendSms. Poruka se šalje pozivanjem Twilio servisa na kojem je registrovan broj sa kojeg aplikacija šalje token. Korisnik dobija token na svoj pametni telefon (Slika 4), te ga unosi u formu prikazanu na Slici 3. 
+
 <img width="700" alt="Screenshot 2024-02-05 221725" src="https://github.com/Ruzica74/sigurnost/assets/84454813/d16ee38a-7d90-47d8-98f3-015634a6b51a">
 
 Slika 6.
 
-Na Slici 6. prikazan je isječak koda sa backend-a
+
