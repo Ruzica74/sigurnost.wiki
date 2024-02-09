@@ -47,7 +47,7 @@ Slika 3.
 
 Slika 4.
 
-![WhatsAppImageCut](https://github.com/Ruzica74/sigurnost/assets/84454813/884a9f3b-9eeb-4580-a969-31d929faceab)
+<img width="300" alt="WhatsAppImageCut" src="https://github.com/Ruzica74/sigurnost/assets/84454813/884a9f3b-9eeb-4580-a969-31d929faceab">
 
 Slika 5.
 
@@ -55,4 +55,4 @@ Slika 5.
 
 Slika 6.
 
-Na Slici 6. prikazan je isječak koda iy backen
+Na Slici 6. prikazan je isječak koda sa backend-a
