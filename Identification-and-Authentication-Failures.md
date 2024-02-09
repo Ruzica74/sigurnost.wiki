@@ -43,7 +43,7 @@ U aplikaciju DocumentSystem je naknadno dodata dvofaktorska autentifikacija, gdj
 
 Slika 3.
 
-<img width="500" alt="Screenshot 2024-02-05 221250" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b8c3bb95-03f5-481c-9c13-fee32b7ca584">
+<img width="400" alt="Screenshot 2024-02-05 221250" src="https://github.com/Ruzica74/sigurnost/assets/84454813/b8c3bb95-03f5-481c-9c13-fee32b7ca584">
 
 Slika 4.
 
