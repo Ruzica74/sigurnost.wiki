@@ -11,15 +11,15 @@ Primjeri identifikacionih i autentifikacionih otkaza jesu ako aplikacija dozvoli
 
 Korisnici često znaju da koriste iste parove korisničkog imena i šifre za različite naloge, tj. u različitim aplikacijama. Ako napadači dođu u posjed tih kredencijala oni mogu da pokušaju da ih iskoriste i u login formama drugih aplikacija, te mogu zloupotrijebiti tuđe naloge.
 
-Napadači mogu doći u posjed kredencijala phishing napadima ili na osnovu data breach-a. Phishing napadi (napadi ribarenja) upotrebljavaju prevarantske metode da bi došli do osjetljivih podataka kao što su korisničko ime i šifra, bankovni podaci i drugi lični podaci. Često se upotrebljavaju lažni email-ovi, poruke ili website-ovi, koji su maskirani da izgledaju kao legitimni i manipulišu ciljane pojedince. Neki od primjera jesu kada napadač šalje email ili poruku koja dolazi navodno od poznatih ili legitimnih izvora i sadrže uznemiravajuće podatke i navode primaoca da klikne na link ili da neke osjetljive podatke. Linkovi mogu da vode i do login-a za odabranu aplikaciju od strane napadača, koja djeluje kao da je legitimna, međutim kreirana je od strane napadača da bude što vjerodostojnija i služi za preuzimanje kredencijala. Dok data breach (curenje podataka) predstavlja predočavanje privatnih, povjerljivih ili na drugi način osjetljivih podataka u nesigurno okruženje, do čega može doći slučajno ili planiranim napadom. Velike korporacije su glavne mete ovih napada, zbog količine podataka koji mogu da se izvuku, međutim i manji sistemi mogu biti meta napada jer uglavnom se nađu kupci za sve vrste ukradenih podataka.
-
-Nakon što je napadač došao došao u posjed ukradenih kredencijala, može i da ih isproba na aplikaciji DocumentSystem. Ako je neki korisnik upotrijebio isto korisničko ime i lozinku koje koristi na DocumentSystemu i na drugoj aplikaciji, čiji su kredencijali ukradeni, dolazi do problema. Ukoliko prijava bude uspješna, napadač zna da ima set validnih kredencijala. 
+Na Slici 1. je ilustrovan credential stuffing napad. Iz baze podataka website-a acme.com su ukradeni kredencijali. Napadač uzima kredencijale i pokušava sa njima da se uloguje na tri različita website-a, u potrazi za uspješnim logovanjem. Na dijagramu je prikazano da u ovom slučaju u prvoj aplikaciji postoji jedno uspješno prijavljivanje, dok u drugoj aplikaciji postoje dva uspješna prijavljivanja i u trećoj aplikaciji nema uspješnih prijavljivanja. Zahvaljujući ponavljanju kredencijala napadač sada može da pristupi tri različita naloga.
 
 <img width="800" alt="Screenshot 2024-02-04 234221" src="https://github.com/Ruzica74/sigurnost/assets/84454813/7e97cc57-b962-4cd2-a24f-e24d5286a714">
 
 Slika 1.
 
-Na Slici 1. je ilustrovan credential stuffing napad. Iz baze podataka website-a acme.com su ukradeni kredencijali. Napadač uzima kredencijale i pokušava sa njima da se uloguje na tri različita website-a, u potrazi za uspješnim logovanjem. Na dijagramu je prikazano da u ovom slučaju u prvoj aplikaciji postoji jedno uspješno prijavljivanje, dok u drugoj aplikaciji postoje dva uspješna prijavljivanja i u trećoj aplikaciji nema uspješnih prijavljivanja. Zahvaljujući ponavljanju kredencijala napadač sada može da pristupi tri različita naloga.
+Napadači mogu doći u posjed kredencijala phishing napadima ili na osnovu data breach-a. Phishing napadi (napadi ribarenja) upotrebljavaju prevarantske metode da bi došli do osjetljivih podataka kao što su korisničko ime i šifra, bankovni podaci i drugi lični podaci. Često se upotrebljavaju lažni email-ovi, poruke ili website-ovi, koji su maskirani da izgledaju kao legitimni i manipulišu ciljane pojedince. Neki od primjera jesu kada napadač šalje email ili poruku koja dolazi navodno od poznatih ili legitimnih izvora i sadrže uznemiravajuće podatke i navode primaoca da klikne na link ili da neke osjetljive podatke. Linkovi mogu da vode i do login-a za odabranu aplikaciju od strane napadača, koja djeluje kao da je legitimna, međutim kreirana je od strane napadača da bude što vjerodostojnija i služi za preuzimanje kredencijala. Dok data breach (curenje podataka) predstavlja predočavanje privatnih, povjerljivih ili na drugi način osjetljivih podataka u nesigurno okruženje, do čega može doći slučajno ili planiranim napadom. Velike korporacije su glavne mete ovih napada, zbog količine podataka koje mogu da se izvuku, ali i manji sistemi mogu biti meta napada jer uglavnom se nađu kupci za sve vrste ukradenih podataka.
+
+Nakon što je napadač došao došao u posjed ukradenih kredencijala, može i da ih isproba na aplikaciji DocumentSystem. Ako je neki korisnik upotrijebio isto korisničko ime i lozinku koje koristi na DocumentSystemu i na drugoj aplikaciji, čiji su kredencijali ukradeni, dolazi do problema. Ukoliko prijava bude uspješna, napadač zna da ima set validnih kredencijala, te može da vrši sve aktivnosti kao i korisnik na čijem nalogu se nalazi. 
 
 ### Posljedice problema
 
@@ -27,10 +27,10 @@ Napadač može da uradi sve što i korisnik može da uradi unutar aplikacije Doc
 
 ### Rješenja problema
 
-Prvenstvena mjera zaštite je višefaktorska autentifikacija. Ona podrazumijeva da se obezbijede dva ili više verifikacionih faktora da bi korisnik dobio pristup nalogu aplikacije. Pored korisničkog imena i šifre potrebno je dostaviti još jedan ili više metoda identifikacije. Potrebno je da dodatni verifikacioni faktor spada u razlićitu grupu autetifikacionih metoda. Postoje tri glavna faktora u višefaktorskoj autentifikaciji: 
-* Nešto što osoba zna - to je obišno lozinka ili pin (prikazan unos lozinke kao prvi korak na Slici 2.).
-* Nešto što osoba posjeduje - to može biti fizički uređaj, kao što je pametni telefon na koji će primiti jednokratni kod (prikazano kao drugi korak na Slici 2.).
-* Nešto što osoba jeste - uključuje biometriju, a može biti: otisak prsta, skeniranje mrežnjače ili prepoznavanje lica (prikazano očitavanje otiska prsta kao treći korak na Slici 2.).
+Prvenstvena mjera zaštite je višefaktorska autentifikacija. Ona podrazumijeva da se obezbijede dva ili više verifikacionih faktora da bi korisnik dobio pristup nalogu aplikacije. Pored korisničkog imena i šifre potrebno je dostaviti još jedan ili više metoda identifikacije. Potrebno je da dodati verifikacioni faktor koji spada u razlićitu grupu autetifikacionih metoda. Postoje tri glavna faktora u višefaktorskoj autentifikaciji:
+* Nešto što osoba zna - to je obično lozinka ili pin (prikazan unos lozinke kao prvi korak na Slici 2).
+* Nešto što osoba posjeduje - to može biti fizički uređaj, kao što je pametni telefon na koji će primiti jednokratni kod (prikazano kao drugi korak na Slici 2).
+* Nešto što osoba jeste - uključuje biometriju, a može biti: otisak prsta, skeniranje mrežnjače ili prepoznavanje lica (prikazano očitavanje otiska prsta kao treći korak na Slici 2).
 Kada se kombinuju dva ili više faktora jako je teško da napadač uspije da se uspješno prijavi na nalog nekog korisnika čak iako zna kredencijale. Postavlja se dodatni sloj zaštite i prijavljivanje na aplikaciju postaje komplikovanije.
 
 <img width="800" alt="Screenshot 2024-02-05 001446" src="https://github.com/Ruzica74/sigurnost/assets/84454813/fc09b4c1-b94e-4f58-82fe-d323f2779640">
@@ -63,5 +63,4 @@ Pored višefaktorske autentifikacije, postoji još mehanizama da se preventirira
 * da bude jedinstvena u odnosu na sve druge naloge koje posjeduje korisnik,
 * da se ne koriste uobičajene fraze za pristup i
 * da se ne koriste obrasci karaktera.
-
-
+Takođe, greške o porukama tokom procesa prijavljivanja trebaju biti jasno i koncizno formulisane. Kada dođe do greške prilikom prijave poruka treba da informiše korisnika šta je pošlo po zlu, bez da da dodatne informacije koje bi napadač potencijalno mogao zloupotrijebiti. Ako je riječ o većim sistemima koji se koriste u poslovne svrhe, tada i edukacija korisnika može biti važan faktor u prevenciji autentifikacionih i identifikacionih otkaza. 
