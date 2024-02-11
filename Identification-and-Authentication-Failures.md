@@ -63,4 +63,5 @@ Pored višefaktorske autentifikacije, postoji još mehanizama da se preventirira
 * da bude jedinstvena u odnosu na sve druge naloge koje posjeduje korisnik,
 * da se ne koriste uobičajene fraze za pristup i
 * da se ne koriste obrasci karaktera.
+
 Takođe, greške o porukama tokom procesa prijavljivanja trebaju biti jasno i koncizno formulisane. Kada dođe do greške prilikom prijave poruka treba da informiše korisnika šta je pošlo po zlu, bez da da dodatne informacije koje bi napadač potencijalno mogao zloupotrijebiti. Ako je riječ o većim sistemima koji se koriste u poslovne svrhe, tada i edukacija korisnika može biti važan faktor u prevenciji autentifikacionih i identifikacionih otkaza. 
