@@ -3,4 +3,9 @@
 ***
 Greške u integritetu softvera i integritetu podataka se odnose na kompromitaciju integriteta softverskog sistema ili podataka kojima upravlja sistem. Primjeri ovih grešaka su kada aplikacije koriste dodatke, biblioteke ili module iz nepouzdanih izvora. Takođe, kršenje integriteta može nastati uslijed softverskih bug-ova, programerskih greška, hardverski otkaza, kršenja bezbjednosti ili malicioznih aktivnosti. Često aplikacije koriste automatska ažuriranja, pri čemu se može desiti da ažuriranja dozvoljavaju kompromitovanje integriteta i dodaju se na prethodno sigurnu aplikaciju. Nesigurna deserijalizacija, takođe, može da dovede do problema. Ako su objekti ili podaci enkodovani ili serijalizovani u strukture kojima može da pristupi napadač, on može i da ih potencijalno izmjeni.
 
+***
+
+### Opis problema (Nebezbjedno otpremanje datoteka)
+
+Nebezbjedno otpremanje datoteka dešava se kada web server dopušta da korisnici otpremaju datoteke bez dovoljno dobre provjere prije toga. Provjere mogu da se odnose na tip datoteke, ime, sadržaj ili veličinu. Neadekvatna obrada otpremanja datoteka može jednu osnovnu funkcionalnost da pretvori u izvor sigurnosnih problema. Korisnicaima se u tom slučaju ostavlja stepen slobode u sadržaju koji hoće da otpreme, a tu se mogu naći i skripte za izvršavanje na serverskoj strani. Neki tipovi napada koji mogu da se pojave su:  
 
