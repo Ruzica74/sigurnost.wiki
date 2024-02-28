@@ -7,5 +7,10 @@ Greške u integritetu softvera i integritetu podataka se odnose na kompromitacij
 
 ### Opis problema (Nebezbjedno otpremanje datoteka)
 
-Nebezbjedno otpremanje datoteka dešava se kada web server dopušta da korisnici otpremaju datoteke bez dovoljno dobre provjere prije toga. Provjere mogu da se odnose na tip datoteke, ime, sadržaj ili veličinu. Neadekvatna obrada otpremanja datoteka može jednu osnovnu funkcionalnost da pretvori u izvor sigurnosnih problema. Korisnicaima se u tom slučaju ostavlja stepen slobode u sadržaju koji hoće da otpreme, a tu se mogu naći i skripte za izvršavanje na serverskoj strani. Neki tipovi napada koji mogu da se pojave su:  
+Nebezbjedno otpremanje datoteka dešava se kada web server dopušta da korisnici otpremaju datoteke bez dovoljno dobre provjere prije toga. Provjere mogu da se odnose na tip datoteke, ime, sadržaj ili veličinu. Neadekvatna obrada otpremanja datoteka može jednu osnovnu funkcionalnost da pretvori u izvor sigurnosnih problema. U tom slučaju  korisnicaima se ostavlja stepen slobode u sadržaju koji hoće da otpreme, a tu se mogu naći na primjer skripte za izvršavanje na serverskoj strani ili datoteke koje premašuju predviđenu veličinu dokumenta.
+
+U aplikaciji DocumentSystem, koja se bavi upravljanjem datoteka i direktorijuma, postoji polje za unos tekstualnih datoteka. Naziv datoteka se čuva unutar baze podata, a sadržaj datoteke kao statički resurs na back-end-u. Izvršeno je više više pokušaja napada putem otpremanja datoteke.
+
+
+
 
