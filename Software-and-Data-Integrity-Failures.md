@@ -11,7 +11,7 @@ Nebezbjedno otpremanje datoteka dešava se kada web server dopušta da korisnici
 
 U aplikaciji DocumentSystem, koja se bavi upravljanjem datoteka i direktorijuma, postoji polje za unos tekstualnih datoteka. Naziv datoteka se čuva unutar baze podata, a sadržaj datoteke kao statički resurs na back-end-u. Izvršeno je više više pokušaja napada putem otpremanja datoteke koja ima ekstenyiju .jsp, što je prikazano na Slici 1. 
 
-<img width="700" alt="Screenshot 2024-02-25 180237" src="https://github.com/Ruzica74/sigurnost/assets/84454813/0d2bfef5-b3a7-4cd7-8937-74a0a85ae661">
+<img width="800" alt="Screenshot 2024-02-25 174951" src="https://github.com/Ruzica74/sigurnost/assets/84454813/4bb31fb1-f44b-4bb2-a80c-c1e98b3d9e29">
 
 Slika 1.
 
