@@ -9,8 +9,11 @@ Greške u integritetu softvera i integritetu podataka se odnose na kompromitacij
 
 Nebezbjedno otpremanje datoteka dešava se kada web server dopušta da korisnici otpremaju datoteke bez dovoljno dobre provjere prije toga. Provjere mogu da se odnose na tip datoteke, ime, sadržaj ili veličinu. Neadekvatna obrada otpremanja datoteka može jednu osnovnu funkcionalnost da pretvori u izvor sigurnosnih problema. U tom slučaju  korisnicaima se ostavlja stepen slobode u sadržaju koji hoće da otpreme, a tu se mogu naći na primjer skripte za izvršavanje na serverskoj strani ili datoteke koje premašuju predviđenu veličinu dokumenta.
 
-U aplikaciji DocumentSystem, koja se bavi upravljanjem datoteka i direktorijuma, postoji polje za unos tekstualnih datoteka. Naziv datoteka se čuva unutar baze podata, a sadržaj datoteke kao statički resurs na back-end-u. Izvršeno je više više pokušaja napada putem otpremanja datoteke.
+U aplikaciji DocumentSystem, koja se bavi upravljanjem datoteka i direktorijuma, postoji polje za unos tekstualnih datoteka. Naziv datoteka se čuva unutar baze podata, a sadržaj datoteke kao statički resurs na back-end-u. Izvršeno je više više pokušaja napada putem otpremanja datoteke koja ima ekstenyiju .jsp, što je prikazano na Slici 1. 
 
+<img width="700" alt="Screenshot 2024-02-25 180237" src="https://github.com/Ruzica74/sigurnost/assets/84454813/0d2bfef5-b3a7-4cd7-8937-74a0a85ae661">
+
+Slika 1.
 
 
 
